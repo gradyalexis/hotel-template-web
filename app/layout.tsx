@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { DM_Sans, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const _playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'The Aurelia | Luxury Boutique Hotel',
+  description: 'Experience timeless elegance at The Aurelia. A luxury boutique hotel offering refined accommodations, world-class dining, and bespoke experiences.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -27,6 +27,10 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#8B5E3C',
 }
 
 export default function RootLayout({
