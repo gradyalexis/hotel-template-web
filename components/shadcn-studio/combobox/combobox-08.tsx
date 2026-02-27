@@ -128,6 +128,18 @@ const ComboboxUserDemo = () => {
           </Command>
         </PopoverContent>
       </Popover>
+      <Button
+        type="button"
+        disabled={!selectedUser}
+        onClick={() => {
+          if (selectedUser) {
+            alert(`Submitted: ${selectedUser.name} (${selectedUser.email})`)
+          }
+        }}
+        className="w-full"
+      >
+        Submit
+      </Button>
     </div>
   )
 }
