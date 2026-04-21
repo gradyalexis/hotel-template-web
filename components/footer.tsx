@@ -1,4 +1,7 @@
+'use client'
+
 import Link from "next/link"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 const footerLinks = {
   Hotel: [
@@ -22,12 +25,20 @@ const footerLinks = {
 }
 
 export default function Footer() {
+  const brandingRef = useScrollAnimation({ rootMargin: '0px 0px -50px 0px' })
+  const linksRef = useScrollAnimation({ rootMargin: '0px 0px -50px 0px' })
+
   return (
     <footer id="contact" className="bg-foreground py-20 text-background lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           {/* Branding */}
-          <div className="max-w-sm">
+          <div 
+            ref={brandingRef.ref}
+            className={`max-w-sm transition-all duration-700 ${
+              brandingRef.isVisible ? 'animate-fade-in-left' : 'scroll-animation-hidden'
+            }`}
+          >
             <Link href="/" className="font-serif text-3xl tracking-wide text-background">
               The Aurelia
             </Link>
@@ -56,7 +67,12 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16">
+          <div 
+            ref={linksRef.ref}
+            className={`grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16 transition-all duration-700 ${
+              linksRef.isVisible ? 'animate-fade-in-right' : 'scroll-animation-hidden'
+            }`}
+          >
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category}>
                 <h4 className="mb-4 text-xs font-medium tracking-[0.2em] uppercase text-background/40">

@@ -1,7 +1,12 @@
+'use client'
+
 import Image from "next/image"
 import Link from "next/link"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 export default function CtaBanner() {
+  const contentRef = useScrollAnimation({ rootMargin: '0px 0px -50px 0px' })
+
   return (
     <section className="relative flex min-h-[60vh] items-center overflow-hidden">
       <Image
@@ -12,7 +17,12 @@ export default function CtaBanner() {
         quality={85}
       />
       <div className="absolute inset-0 bg-[#2C1810]/65" />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 text-center lg:px-8">
+      <div 
+        ref={contentRef.ref}
+        className={`relative z-10 mx-auto w-full max-w-7xl px-6 text-center lg:px-8 transition-all duration-700 ${
+          contentRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
+        }`}
+      >
         <p className="mb-3 text-xs font-medium tracking-[0.3em] uppercase text-primary-foreground/70">
           Reserve Your Stay
         </p>

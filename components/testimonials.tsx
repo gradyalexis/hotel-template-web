@@ -1,4 +1,7 @@
+'use client'
+
 import { Star } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 const testimonials = [
   {
@@ -25,10 +28,17 @@ const testimonials = [
 ]
 
 export default function Testimonials() {
+  const headerRef = useScrollAnimation({ rootMargin: '0px 0px -50px 0px' })
+
   return (
     <section id="testimonials" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-16 text-center lg:mb-20">
+        <div 
+          ref={headerRef.ref}
+          className={`mb-16 text-center lg:mb-20 transition-all duration-700 ${
+            headerRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
+          }`}
+        >
           <p className="mb-3 text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground">
             Testimonials
           </p>
@@ -38,10 +48,19 @@ export default function Testimonials() {
         </div>
 
         <div className="grid gap-px bg-border md:grid-cols-3">
-          {testimonials.map((testimonial) => (
+          {testimonials.map((testimonial, index) => {
+            const cardRef = useScrollAnimation({ rootMargin: '0px 0px -80px 0px' })
+            
+            return (
             <div
+              ref={cardRef.ref}
               key={testimonial.author}
-              className="flex flex-col justify-between bg-background p-8 lg:p-12"
+              className={`flex flex-col justify-between bg-background p-8 lg:p-12 transition-all duration-700 ${
+                cardRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
+              }`}
+              style={{
+                transitionDelay: cardRef.isVisible ? `${index * 100}ms` : '0ms',
+              }}
             >
               <div>
                 <div className="mb-6 flex gap-1">
@@ -65,7 +84,8 @@ export default function Testimonials() {
                 </p>
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
