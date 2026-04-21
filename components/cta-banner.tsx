@@ -19,7 +19,7 @@ export default function CtaBanner() {
       <div className="absolute inset-0 bg-[#2C1810]/65" />
       <div 
         ref={contentRef.ref}
-        className={`relative z-10 mx-auto w-full max-w-7xl px-6 text-center lg:px-8 transition-all duration-700 ${
+        className={`relative z-10 mx-auto w-full max-w-7xl px-6 text-center lg:px-8 ${
           contentRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
         }`}
       >

@@ -43,7 +43,7 @@ export default function Experience() {
         <div className="mb-20 flex flex-col gap-12 lg:mb-28 lg:flex-row lg:items-center lg:gap-16">
           <div 
             ref={imageRef.ref}
-            className={`relative aspect-[3/4] w-full overflow-hidden lg:w-5/12 transition-all duration-700 ${
+            className={`relative aspect-[3/4] w-full overflow-hidden lg:w-5/12 ${
               imageRef.isVisible ? 'animate-fade-in-left' : 'scroll-animation-hidden'
             }`}
           >
@@ -57,7 +57,7 @@ export default function Experience() {
           </div>
           <div 
             ref={contentRef.ref}
-            className={`lg:w-7/12 transition-all duration-700 ${
+            className={`lg:w-7/12 ${
               contentRef.isVisible ? 'animate-fade-in-right' : 'scroll-animation-hidden'
             }`}
           >
@@ -101,7 +101,7 @@ export default function Experience() {
         <div 
           id="dining"
           ref={headerRef.ref}
-          className={`transition-all duration-700 ${
+          className={`${
             headerRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
           }`}
         >
@@ -128,7 +128,7 @@ function AmenityCard({ amenity }: { amenity: typeof amenities[0] }) {
   return (
     <div
       ref={cardRef.ref}
-      className={`group flex flex-col bg-secondary p-8 transition-all duration-700 hover:bg-background lg:p-10 ${
+      className={`group flex flex-col bg-secondary p-8 hover:bg-background lg:p-10 ${
         cardRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
       }`}
     >

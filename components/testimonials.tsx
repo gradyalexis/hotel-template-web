@@ -35,7 +35,7 @@ export default function Testimonials() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div 
           ref={headerRef.ref}
-          className={`mb-16 text-center lg:mb-20 transition-all duration-700 ${
+          className={`mb-16 text-center lg:mb-20 ${
             headerRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
           }`}
         >
@@ -55,7 +55,7 @@ export default function Testimonials() {
             <div
               ref={cardRef.ref}
               key={testimonial.author}
-              className={`flex flex-col justify-between bg-background p-8 lg:p-12 transition-all duration-700 ${
+              className={`flex flex-col justify-between bg-background p-8 lg:p-12 ${
                 cardRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
               }`}
               style={{

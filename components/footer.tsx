@@ -35,7 +35,7 @@ export default function Footer() {
           {/* Branding */}
           <div 
             ref={brandingRef.ref}
-            className={`max-w-sm transition-all duration-700 ${
+            className={`max-w-sm ${
               brandingRef.isVisible ? 'animate-fade-in-left' : 'scroll-animation-hidden'
             }`}
           >
@@ -69,7 +69,7 @@ export default function Footer() {
           {/* Link columns */}
           <div 
             ref={linksRef.ref}
-            className={`grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16 transition-all duration-700 ${
+            className={`grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16 ${
               linksRef.isVisible ? 'animate-fade-in-right' : 'scroll-animation-hidden'
             }`}
           >

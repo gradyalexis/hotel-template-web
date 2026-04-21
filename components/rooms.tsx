@@ -40,7 +40,7 @@ export default function Rooms() {
         {/* Section header */}
         <div 
           ref={headerRef.ref}
-          className={`mb-16 flex flex-col gap-4 lg:mb-20 lg:flex-row lg:items-end lg:justify-between transition-all duration-700 ${
+          className={`mb-16 flex flex-col gap-4 lg:mb-20 lg:flex-row lg:items-end lg:justify-between ${
             headerRef.isVisible ? 'animate-fade-in-up' : 'scroll-animation-hidden'
           }`}
         >
@@ -76,7 +76,7 @@ function RoomCard({ room, index }: { room: typeof rooms[0]; index: number }) {
   return (
     <article
       ref={cardRef.ref}
-      className={`group flex flex-col overflow-hidden border border-border lg:flex-row transition-all duration-700 ${
+      className={`group flex flex-col overflow-hidden border border-border lg:flex-row ${
         index % 2 !== 0 ? "lg:flex-row-reverse" : ""
       } ${cardRef.isVisible ? animationClass : 'scroll-animation-hidden'}`}
     >
